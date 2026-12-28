@@ -1,0 +1,65 @@
+{
+  "market": "all",
+  "label": "All Markets (India & US)",
+  "usdInr": 93.48,
+  "source": "TradingView Public Market Scanner",
+  "fetchedAt": "2026-12-28T17:53:49+00:00",
+  "count": 13108,
+  "markets": {
+    "america": 7647,
+    "india": 5461
+  },
+  "exchanges": {
+    "NSE": 3247,
+    "NASDAQ": 3121,
+    "OTC": 2690,
+    "BSE": 2214,
+    "NYSE": 1626,
+    "AMEX": 209,
+    "CBOE": 1
+  },
+  "sectors": {
+    "Finance": 2538,
+    "Health Technology": 1374,
+    "Process Industries": 1252,
+    "Technology Services": 1188,
+    "Producer Manufacturing": 1132,
+    "Commercial Services": 646,
+    "Electronic Technology": 601,
+    "Non-Energy Minerals": 598,
+    "Consumer Non-Durables": 512,
+    "Consumer Services": 505,
+    "Industrial Services": 461,
+    "Distribution Services": 418,
+    "Consumer Durables": 409,
+    "Retail Trade": 330,
+    "Transportation": 299,
+    "Energy Minerals": 231,
+    "Health Services": 204,
+    "Utilities": 193,
+    "Miscellaneous": 124,
+    "Communications": 87,
+    "Unclassified": 4,
+    "Government": 2
+  },
+  "tiers": {
+    "Mega Cap": 177,
+    "Large Cap": 943,
+    "Mid Cap": 1417,
+    "Small Cap": 2495,
+    "Micro Cap": 2460,
+    "Nano Cap": 4218,
+    "Unclassified": 1398
+  },
+  "stats": {
+    "withRoce": 8738,
+    "withRoic": 9259,
+    "withRoe": 8931,
+    "withPe": 6563,
+    "withScore": 9731,
+    "pennyCount": 5083,
+    "multibagger3x": 1697,
+    "exampleRoc30Pe15": 201,
+    "exampleRoic30Pe15": 222
+  }
+}

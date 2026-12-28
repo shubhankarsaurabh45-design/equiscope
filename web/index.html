@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquiScope — Market-Wide Stock Screener &amp; Valuation Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b4a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='white'%3EE%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Screen and calculate fundamental ratios across 5,460+ Indian (NSE & BSE) and 7,640+ US stocks from penny stocks to multibaggers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">E</div>
+          <div class="brand-text">
+            <h1>EquiScope</h1>
+            <span class="brand-sub">Stock Screener &amp; Calculator</span>
+          </div>
+        </div>
+
+        <nav class="segmented" aria-label="Market selector">
+          <button id="mkt-all" class="seg-btn active" type="button">
+            All Markets <span id="cnt-all" class="seg-count">—</span>
+          </button>
+          <button id="mkt-india" class="seg-btn" type="button">
+            India <span id="cnt-india" class="seg-count">—</span>
+          </button>
+          <button id="mkt-america" class="seg-btn" type="button">
+            US <span id="cnt-america" class="seg-count">—</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-watchlist" class="btn" type="button" title="Toggle saved watchlist">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Watchlist <span id="watchlist-count" class="seg-count">0</span>
+        </button>
+
+        <button id="btn-methodology" class="btn btn-ghost" type="button" title="Formulas, sources & caveats">
+          Methodology
+        </button>
+
+        <button id="btn-theme" class="btn btn-icon" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg id="theme-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button id="btn-refresh" class="btn" type="button" title="Re-fetch live data for all markets">
+          <svg id="refresh-icon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span id="refresh-label">Refresh</span>
+        </button>
+
+        <div class="dropdown">
+          <button id="btn-export-menu" class="btn btn-primary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <div id="export-menu" class="dropdown-menu hidden">
+            <button id="exp-shortlist-csv" class="dropdown-item" type="button">
+              Shortlist CSV <span id="exp-shortlist-cnt" class="hint">0 rows</span>
+            </button>
+            <button id="exp-full-csv" class="dropdown-item" type="button">
+              Active Market CSV <span class="hint">All cols</span>
+            </button>
+            <button id="exp-all-csv" class="dropdown-item" type="button">
+              Combined CSV (All) <span class="hint">IN+US</span>
+            </button>
+            <button id="exp-offline-html" class="dropdown-item" type="button">
+              Standalone Tool <span class="hint">.html</span>
+            </button>
+            <button id="exp-sqlite" class="dropdown-item" type="button">
+              SQLite Database <span class="hint">.db</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Query & Presets Panel -->
+    <section class="query-panel" aria-label="Stock formula screener">
+      <div class="query-head">
+        <div class="query-title-row">
+          <span class="query-label">Formula &amp; Natural Query Screener</span>
+        </div>
+        <span id="data-freshness" class="data-freshness">
+          <span class="fresh-dot"></span> Loading market snapshot…
+        </span>
+      </div>
+
+      <div class="query-bar">
+        <div class="query-input-wrap">
+          <span class="search-prefix" aria-hidden="true">&gt;_</span>
+          <input
+            id="query-input"
+            class="query-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Try: ROCE >= 30 AND PE > 0 AND PE < 15   or   ROC 30 and PE below 15"
+            aria-label="Stock screener formula query"
+          />
+        </div>
+        <button id="btn-run-query" class="btn btn-primary" type="button">Run Screen</button>
+        <button id="btn-clear-query" class="btn" type="button">Clear</button>
+        <button id="btn-save-screen" class="btn" type="button" title="Save current query as a preset">Save</button>
+      </div>
+
+      <div class="query-status-row">
+        <div id="query-status" class="parsed-badge ok">
+          Ready — supports math expressions like <code>(ROCE + ROE)/2 &gt; 25</code> and plain English like <code>ROC 30 and PE below 15</code>.
+        </div>
+        <button id="btn-toggle-vars" class="helper-toggle" type="button">Show field variables</button>
+      </div>
+
+      <div id="var-chips-tray" class="var-chips-tray hidden" aria-label="Insertable formula variables"></div>
+
+      <div id="presets-row" class="presets-row" aria-label="Preset screens"></div>
+    </section>
+
+    <!-- Summary Strip -->
+    <section class="summary-strip" aria-label="Shortlist summary metrics">
+      <div class="summary-metrics">
+        <div class="s-metric">
+          <span class="s-label">Shortlisted</span>
+          <span id="sum-matches" class="s-value">—</span>
+          <span id="sum-pct" class="s-sub">of total market</span>
+        </div>
+        <div class="s-metric">
+          <span class="s-label">Median ROCE</span>
+          <span id="sum-roce" class="s-value">—</span>
+          <span id="sum-roic" class="s-sub">ROIC median —</span>
+        </div>
+        <div class="s-metric">
+          <span class="s-label">Median P/E</span>
+          <span id="sum-pe" class="s-value">—</span>
+          <span id="sum-score" class="s-sub">Score median —</span>
+        </div>
+        <div class="s-metric">
+          <span class="s-label">Median 3Y Return</span>
+          <span id="sum-3y" class="s-value">—</span>
+          <span id="sum-5y" class="s-sub">5Y median —</span>
+        </div>
+        <div class="s-metric">
+          <span class="s-label">Market Breadth</span>
+          <span id="sum-breadth" class="s-value">—</span>
+          <span id="sum-breadth-sub" class="s-sub">penny &amp; 3x+ multibaggers</span>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="View mode">
+        <button id="view-table" class="seg-btn active" type="button" role="tab" aria-selected="true">Table</button>
+        <button id="view-chart" class="seg-btn" type="button" role="tab" aria-selected="false">Scatter Plot</button>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="toolbar" aria-label="Quick filters and tools">
+      <div class="toolbar-left">
+        <input id="search-box" class="ctrl-input ctrl-search" type="search" placeholder="Search ticker, name, industry…" aria-label="Search company" />
+        <select id="filter-exchange" class="ctrl-select" aria-label="Filter by exchange">
+          <option value="">All Exchanges</option>
+        </select>
+        <select id="filter-tier" class="ctrl-select" aria-label="Filter by market cap tier">
+          <option value="">All Cap Tiers</option>
+          <option value="PENNY_PRICE">Penny Price (≤ ₹20 / $5)</option>
+          <option value="Mega Cap">Mega Cap</option>
+          <option value="Large Cap">Large Cap</option>
+          <option value="Mid Cap">Mid Cap</option>
+          <option value="Small Cap">Small Cap</option>
+          <option value="Micro Cap">Micro Cap</option>
+          <option value="Nano Cap">Nano Cap</option>
+        </select>
+        <select id="filter-sector" class="ctrl-select" aria-label="Filter by sector">
+          <option value="">All Sectors</option>
+        </select>
+        <select id="filter-mb" class="ctrl-select" aria-label="Filter multibaggers">
+          <option value="">All Return Profiles</option>
+          <option value="2x">2x+ Multibaggers (3Y/5Y)</option>
+          <option value="3x">3x+ Multibaggers (3Y/5Y)</option>
+          <option value="5x">5x+ Multibaggers (3Y/5Y)</option>
+          <option value="10x">10x+ Multibaggers (3Y/5Y)</option>
+        </select>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="btn-adv-filters" class="btn" type="button">
+          Advanced Filters <span id="adv-badge" class="seg-count hidden">0</span>
+        </button>
+        <button id="btn-calc-col" class="btn" type="button">+ Calculate Column</button>
+        <button id="btn-columns" class="btn" type="button">Columns</button>
+      </div>
+    </section>
+
+    <!-- Collapsible Advanced Filters -->
+    <section id="adv-panel" class="adv-panel hidden" aria-label="Advanced numerical range filters">
+      <div id="adv-grid" class="adv-grid"></div>
+      <div class="adv-footer">
+        <div class="toolbar-left">
+          <label class="toggle-chip"><input id="chk-exclude-fin" type="checkbox" /> Exclude Banks &amp; Finance</label>
+          <label class="toggle-chip"><input id="chk-pos-pe" type="checkbox" /> Profitable only (P/E &gt; 0)</label>
+          <label class="toggle-chip"><input id="chk-has-roce" type="checkbox" /> Require ROCE data</label>
+          <label class="toggle-chip"><input id="chk-liquid" type="checkbox" /> Liquid only (AvgVol &gt; 50k)</label>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-reset-adv" class="btn btn-sm" type="button">Reset Filters</button>
+          <button id="btn-close-adv" class="btn btn-sm btn-primary" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active custom formula columns strip -->
+    <div id="custom-cols-bar" class="custom-cols-list hidden"></div>
+
+    <!-- Results Area -->
+    <section class="results-card" aria-label="Stock screening results">
+      <!-- Table View -->
+      <div id="table-view">
+        <div class="table-scroll">
+          <table class="stocks-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="state-box hidden">
+          <h3 id="empty-title">No stocks match this screen</h3>
+          <p id="empty-reason">Try relaxing one of your thresholds or clearing the search filters.</p>
+          <button id="btn-empty-reset" class="btn btn-primary" type="button">Show All Market Stocks</button>
+        </div>
+        <div id="loading-state" class="state-box">
+          <h3>Collecting market data…</h3>
+          <p>Loading every listed company into memory for instant screening.</p>
+        </div>
+        <div id="pagination" class="pagination hidden">
+          <span id="page-info"></span>
+          <div class="page-controls">
+            <select id="page-size" class="ctrl-select" aria-label="Rows per page">
+              <option value="25">25 / page</option>
+              <option value="50" selected>50 / page</option>
+              <option value="100">100 / page</option>
+              <option value="250">250 / page</option>
+            </select>
+            <button id="btn-prev-page" class="btn btn-sm" type="button">Prev</button>
+            <span id="page-num" class="mono" style="padding: 0 6px;">1 / 1</span>
+            <button id="btn-next-page" class="btn btn-sm" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scatter Plot View -->
+      <div id="chart-view" class="chart-wrap hidden">
+        <div class="chart-controls">
+          <div class="toolbar-left">
+            <label class="toggle-chip">X Axis:
+              <select id="chart-x" class="ctrl-select" style="border:none;padding:2px 4px;background:transparent;"></select>
+            </label>
+            <label class="toggle-chip">Y Axis:
+              <select id="chart-y" class="ctrl-select" style="border:none;padding:2px 4px;background:transparent;"></select>
+            </label>
+            <label class="toggle-chip">Color:
+              <select id="chart-color" class="ctrl-select" style="border:none;padding:2px 4px;background:transparent;">
+                <option value="tier">Cap Tier</option>
+                <option value="score">Composite Score</option>
+                <option value="perf3y">3Y Return</option>
+              </select>
+            </label>
+            <label class="toggle-chip"><input id="chart-clip" type="checkbox" checked /> Clip extreme outliers</label>
+          </div>
+          <span id="chart-count-note" class="data-freshness"></span>
+        </div>
+        <div class="chart-canvas-box">
+          <canvas id="scatter-canvas"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Detail & Valuation Calculator Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Stock details and calculator">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <div style="min-width:0;">
+          <div class="drawer-ticker-line">
+            <span id="d-ticker" class="drawer-ticker">—</span>
+            <span id="d-exch" class="co-exch">—</span>
+            <span id="d-tags" class="tag-row"></span>
+          </div>
+          <p id="d-name" class="drawer-name">—</p>
+          <div id="d-sector" class="drawer-sector">—</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div class="drawer-price-block">
+            <div id="d-price" class="drawer-price">—</div>
+            <div id="d-change" class="mono" style="font-size:12px;">—</div>
+          </div>
+          <button id="d-star" class="star-btn" type="button" title="Toggle watchlist" style="font-size:20px;">☆</button>
+          <button id="d-close" class="btn btn-icon" type="button" aria-label="Close detail panel">✕</button>
+        </div>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Generic Modal (Columns / Custom Formula / Methodology) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">—</h3>
+        <button id="modal-close" class="btn btn-icon" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

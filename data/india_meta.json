@@ -1,0 +1,59 @@
+{
+  "market": "india",
+  "label": "India (NSE & BSE)",
+  "usdInr": 93.48,
+  "source": "TradingView Public Market Scanner",
+  "fetchedAt": "2026-12-28T17:53:49+00:00",
+  "count": 5461,
+  "markets": {
+    "india": 5461
+  },
+  "exchanges": {
+    "NSE": 3247,
+    "BSE": 2214
+  },
+  "sectors": {
+    "Process Industries": 970,
+    "Finance": 816,
+    "Producer Manufacturing": 730,
+    "Non-Energy Minerals": 337,
+    "Technology Services": 314,
+    "Consumer Non-Durables": 289,
+    "Health Technology": 257,
+    "Industrial Services": 254,
+    "Distribution Services": 247,
+    "Consumer Durables": 228,
+    "Commercial Services": 225,
+    "Consumer Services": 207,
+    "Electronic Technology": 136,
+    "Transportation": 130,
+    "Retail Trade": 108,
+    "Health Services": 71,
+    "Utilities": 62,
+    "Energy Minerals": 31,
+    "Miscellaneous": 24,
+    "Communications": 23,
+    "Unclassified": 1,
+    "Government": 1
+  },
+  "tiers": {
+    "Mega Cap": 118,
+    "Large Cap": 255,
+    "Mid Cap": 470,
+    "Small Cap": 1169,
+    "Micro Cap": 1222,
+    "Nano Cap": 1631,
+    "Unclassified": 596
+  },
+  "stats": {
+    "withRoce": 4165,
+    "withRoic": 4106,
+    "withRoe": 4036,
+    "withPe": 3626,
+    "withScore": 4386,
+    "pennyCount": 1265,
+    "multibagger3x": 977,
+    "exampleRoc30Pe15": 108,
+    "exampleRoic30Pe15": 98
+  }
+}
