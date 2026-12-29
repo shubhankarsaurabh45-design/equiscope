@@ -1,59 +1,59 @@
 {
   "market": "india",
   "label": "India (NSE & BSE)",
-  "usdInr": 93.48,
+  "usdInr": 93.5725,
   "source": "TradingView Public Market Scanner",
-  "fetchedAt": "2026-12-28T22:36:20+00:00",
-  "count": 5471,
+  "fetchedAt": "2026-12-29T13:29:11+00:00",
+  "count": 5479,
   "markets": {
-    "india": 5471
+    "india": 5479
   },
   "exchanges": {
-    "NSE": 3250,
-    "BSE": 2221
+    "NSE": 3252,
+    "BSE": 2227
   },
   "sectors": {
-    "Process Industries": 971,
-    "Finance": 818,
-    "Producer Manufacturing": 731,
-    "Non-Energy Minerals": 337,
+    "Process Industries": 968,
+    "Finance": 819,
+    "Producer Manufacturing": 733,
+    "Non-Energy Minerals": 338,
     "Technology Services": 314,
     "Consumer Non-Durables": 289,
     "Health Technology": 258,
-    "Industrial Services": 254,
-    "Distribution Services": 248,
-    "Consumer Durables": 228,
-    "Commercial Services": 227,
-    "Consumer Services": 207,
+    "Industrial Services": 255,
+    "Distribution Services": 250,
+    "Consumer Durables": 229,
+    "Commercial Services": 228,
+    "Consumer Services": 208,
     "Electronic Technology": 136,
     "Transportation": 130,
     "Retail Trade": 109,
     "Health Services": 71,
     "Utilities": 62,
     "Energy Minerals": 32,
-    "Miscellaneous": 24,
+    "Miscellaneous": 25,
     "Communications": 23,
     "Unclassified": 1,
     "Government": 1
   },
   "tiers": {
-    "Mega Cap": 118,
-    "Large Cap": 255,
-    "Mid Cap": 470,
-    "Small Cap": 1169,
-    "Micro Cap": 1225,
-    "Nano Cap": 1635,
-    "Unclassified": 599
+    "Mega Cap": 117,
+    "Large Cap": 257,
+    "Mid Cap": 471,
+    "Small Cap": 1170,
+    "Micro Cap": 1221,
+    "Nano Cap": 1642,
+    "Unclassified": 601
   },
   "stats": {
-    "withRoce": 4171,
-    "withRoic": 4113,
-    "withRoe": 4043,
-    "withPe": 3631,
-    "withScore": 4393,
-    "pennyCount": 1268,
-    "multibagger3x": 979,
-    "exampleRoc30Pe15": 108,
-    "exampleRoic30Pe15": 98
+    "withRoce": 4174,
+    "withRoic": 4119,
+    "withRoe": 4049,
+    "withPe": 3634,
+    "withScore": 4395,
+    "pennyCount": 1273,
+    "multibagger3x": 966,
+    "exampleRoc30Pe15": 109,
+    "exampleRoic30Pe15": 99
   }
 }

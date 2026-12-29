@@ -1,28 +1,28 @@
 {
   "market": "america",
   "label": "US (NYSE, NASDAQ, AMEX & OTC)",
-  "usdInr": 93.48,
+  "usdInr": 93.5725,
   "source": "TradingView Public Market Scanner",
-  "fetchedAt": "2026-12-28T22:36:20+00:00",
-  "count": 7802,
+  "fetchedAt": "2026-12-29T13:29:11+00:00",
+  "count": 7797,
   "markets": {
-    "america": 7802
+    "america": 7797
   },
   "exchanges": {
-    "NASDAQ": 3121,
-    "OTC": 2845,
+    "NASDAQ": 3115,
+    "OTC": 2846,
     "NYSE": 1626,
     "AMEX": 209,
     "CBOE": 1
   },
   "sectors": {
-    "Finance": 1747,
-    "Health Technology": 1132,
+    "Finance": 1746,
+    "Health Technology": 1130,
     "Technology Services": 894,
     "Electronic Technology": 472,
     "Commercial Services": 438,
     "Producer Manufacturing": 412,
-    "Consumer Services": 300,
+    "Consumer Services": 299,
     "Process Industries": 287,
     "Non-Energy Minerals": 278,
     "Consumer Non-Durables": 229,
@@ -36,26 +36,26 @@
     "Utilities": 131,
     "Miscellaneous": 103,
     "Communications": 65,
-    "Unclassified": 4,
+    "Unclassified": 3,
     "Government": 1
   },
   "tiers": {
     "Mega Cap": 59,
-    "Large Cap": 687,
-    "Mid Cap": 948,
-    "Small Cap": 1327,
-    "Micro Cap": 1244,
-    "Nano Cap": 2657,
-    "Unclassified": 880
+    "Large Cap": 684,
+    "Mid Cap": 949,
+    "Small Cap": 1322,
+    "Micro Cap": 1231,
+    "Nano Cap": 2682,
+    "Unclassified": 870
   },
   "stats": {
-    "withRoce": 4588,
-    "withRoic": 5167,
-    "withRoe": 4908,
-    "withPe": 2942,
-    "withScore": 5361,
-    "pennyCount": 3968,
-    "multibagger3x": 750,
+    "withRoce": 4583,
+    "withRoic": 5163,
+    "withRoe": 4902,
+    "withPe": 2941,
+    "withScore": 5356,
+    "pennyCount": 3964,
+    "multibagger3x": 754,
     "exampleRoc30Pe15": 92,
     "exampleRoic30Pe15": 123
   }
