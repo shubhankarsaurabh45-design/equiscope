@@ -1,31 +1,31 @@
 {
   "market": "india",
   "label": "India (NSE & BSE)",
-  "usdInr": 93.567,
+  "usdInr": 93.675,
   "source": "TradingView Public Market Scanner",
-  "fetchedAt": "2026-12-29T22:31:55+00:00",
-  "count": 5478,
+  "fetchedAt": "2026-12-30T13:28:31+00:00",
+  "count": 5484,
   "markets": {
-    "india": 5478
+    "india": 5484
   },
   "exchanges": {
-    "NSE": 3252,
-    "BSE": 2226
+    "NSE": 3255,
+    "BSE": 2229
   },
   "sectors": {
-    "Process Industries": 968,
+    "Process Industries": 967,
     "Finance": 819,
-    "Producer Manufacturing": 733,
+    "Producer Manufacturing": 734,
     "Non-Energy Minerals": 338,
     "Technology Services": 314,
-    "Consumer Non-Durables": 289,
+    "Consumer Non-Durables": 290,
     "Health Technology": 258,
-    "Industrial Services": 255,
+    "Industrial Services": 256,
     "Distribution Services": 250,
-    "Consumer Durables": 229,
-    "Commercial Services": 228,
+    "Consumer Durables": 230,
+    "Commercial Services": 229,
     "Consumer Services": 208,
-    "Electronic Technology": 136,
+    "Electronic Technology": 137,
     "Transportation": 130,
     "Retail Trade": 109,
     "Health Services": 71,
@@ -33,27 +33,27 @@
     "Energy Minerals": 32,
     "Miscellaneous": 24,
     "Communications": 23,
-    "Unclassified": 1,
+    "Unclassified": 2,
     "Government": 1
   },
   "tiers": {
     "Mega Cap": 117,
-    "Large Cap": 257,
-    "Mid Cap": 471,
-    "Small Cap": 1170,
-    "Micro Cap": 1221,
-    "Nano Cap": 1642,
-    "Unclassified": 600
+    "Large Cap": 259,
+    "Mid Cap": 468,
+    "Small Cap": 1165,
+    "Micro Cap": 1227,
+    "Nano Cap": 1647,
+    "Unclassified": 601
   },
   "stats": {
-    "withRoce": 4174,
-    "withRoic": 4120,
-    "withRoe": 4050,
-    "withPe": 3634,
-    "withScore": 4394,
-    "pennyCount": 1273,
-    "multibagger3x": 966,
-    "exampleRoc30Pe15": 109,
+    "withRoce": 4176,
+    "withRoic": 4125,
+    "withRoe": 4054,
+    "withPe": 3635,
+    "withScore": 4399,
+    "pennyCount": 1285,
+    "multibagger3x": 950,
+    "exampleRoc30Pe15": 110,
     "exampleRoic30Pe15": 99
   }
 }
