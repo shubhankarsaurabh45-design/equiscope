@@ -1,9 +1,9 @@
 {
   "market": "india",
   "label": "India (NSE & BSE)",
-  "usdInr": 93.46,
+  "usdInr": 93.58,
   "source": "TradingView Public Market Scanner",
-  "fetchedAt": "2026-12-31T13:27:44+00:00",
+  "fetchedAt": "2026-12-31T22:35:57+00:00",
   "count": 5483,
   "markets": {
     "india": 5483
@@ -46,10 +46,10 @@
     "Unclassified": 596
   },
   "stats": {
-    "withRoce": 4176,
-    "withRoic": 4124,
-    "withRoe": 4053,
-    "withPe": 3634,
+    "withRoce": 4177,
+    "withRoic": 4125,
+    "withRoe": 4054,
+    "withPe": 3633,
     "withScore": 4399,
     "pennyCount": 1284,
     "multibagger3x": 953,
